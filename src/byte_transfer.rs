@@ -1,3 +1,4 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Direction {
     None,
     Tx,
@@ -5,6 +6,8 @@ pub enum Direction {
 }
 
 pub trait ByteTransfer {
+    fn new(direction: Direction, bytes: &[u8]) -> Self;
+
     fn as_bytes(&self) -> &[u8];
 
     fn len(&self) -> usize {

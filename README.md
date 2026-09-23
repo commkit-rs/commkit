@@ -1,2 +1,5 @@
 # commkit
-Core abstractions and constants
+
+no_std abstractions for communication and trnasport protocol implementations in Rust
+
+## Concepts
