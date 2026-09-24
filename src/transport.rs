@@ -1,4 +1,4 @@
-use crate::{ByteTransfer, packet::Packet};
+use crate::{ByteTransfer, Instant, packet::Packet};
 
 pub trait Message: ByteTransfer {}
 
@@ -7,7 +7,6 @@ pub trait Transport {
     type Packet: Packet;
     type Message: Message;
     type Error;
-    type Instant: Copy;
     type State;
 
     fn packet_rx(&mut self, packet: Self::Packet) -> Result<(), Self::Error>;
@@ -18,5 +17,5 @@ pub trait Transport {
 
     fn read(&mut self) -> Option<Self::Message>;
 
-    fn poll(&mut self, now: Self::Instant) -> Self::State;
+    fn poll(&mut self, now: Instant) -> Self::State;
 }
