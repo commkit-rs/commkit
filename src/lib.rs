@@ -1,15 +1,17 @@
 #![no_std]
 
+mod buffer;
 mod byte_transfer;
-mod packet;
-mod transport;
+mod channel;
 mod datalink;
+mod packet;
 mod time;
-mod try_to;
+mod transport;
 
-pub use byte_transfer::{ByteTransfer, Direction};
-pub use packet::Packet;
-pub use transport::{Message, Transport};
+pub use buffer::{BufferTooSmall, Bytes, MessageBuffer};
+pub use byte_transfer::ByteTransfer;
+pub use channel::{MessageChannel, Received};
 pub use datalink::DataLink;
-pub use time::{Duration, Instant};
-pub use try_to::TryTo;
+pub use packet::Packet;
+pub use time::{Deadline, Duration, Instant};
+pub use transport::{Message, PendingPacket, Transport, TxStatus, TxToken};
