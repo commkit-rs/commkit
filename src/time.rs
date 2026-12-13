@@ -1,6 +1,11 @@
 pub type Instant = fugit::MonotonicTimerInstantU64<1_000_000>;
 pub type Duration = fugit::MicrosDurationU64;
 
+/// Monotonic time in microseconds.
+pub trait Clock {
+    fn now(&mut self) -> Instant;
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Deadline<I> {
     at: I,
