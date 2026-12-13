@@ -6,6 +6,11 @@ pub trait DataLink {
     type PhysicalConfig;
     type Error;
 
+    fn link_control(&mut self) -> Option<&mut dyn crate::LinkControl> {
+        None
+    }
+
+
     /// Enqueue a packet. Rejection must not accept any prefix; completion is driver-specific.
     fn send(&mut self, packet: &Self::Packet) -> Result<(), Self::Error>;
 

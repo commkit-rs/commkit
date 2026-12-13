@@ -3,6 +3,7 @@ mod buffered;
 mod ring;
 
 pub use buffered::BufferedStream;
+pub use ring::Ring;
 
 pub trait ReadStream {
     type Error;

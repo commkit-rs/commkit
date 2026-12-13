@@ -11,6 +11,11 @@ pub trait MessageChannel {
     type RxMetadata;
     type TxMetadata;
     type Error;
+
+    fn link_control(&mut self) -> Option<&mut dyn crate::LinkControl> {
+        None
+    }
+
     fn poll_receive(
         &mut self,
         buffer: &mut [u8],

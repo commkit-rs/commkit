@@ -1,4 +1,5 @@
-pub(super) struct Ring<'a> {
+/// Fixed-capacity byte queue over caller-provided storage.
+pub struct Ring<'a> {
     data: &'a mut [u8],
     head: usize,
     len: usize,
@@ -18,6 +19,9 @@ impl<'a> Ring<'a> {
     }
     pub fn len(&self) -> usize {
         self.len
+    }
+    pub fn is_empty(&self) -> bool {
+        self.len == 0
     }
     pub fn free(&self) -> usize {
         self.capacity() - self.len
