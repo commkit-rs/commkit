@@ -63,7 +63,7 @@ impl<S: ReadStream> ReadStream for BufferedStream<'_, S> {
         if self.rx.capacity() == 0 {
             return self.inner.read(out);
         }
-        if self.rx.len() == 0 {
+        if self.rx.is_empty() {
             self.poll_rx()?;
         }
         Ok(self.rx.read(out))
@@ -106,15 +106,15 @@ impl<S: WriteStream> WriteStream for BufferedStream<'_, S> {
     }
 
     fn drained(&self) -> bool {
-        self.tx.len() == 0 && self.inner.drained()
+        self.tx.is_empty() && self.inner.drained()
     }
 
     fn poll_drain(&mut self) -> Result<bool, Self::Error> {
-        if self.tx.len() != 0 {
+        if !self.tx.is_empty() {
             let sent = self.inner.write(self.tx.peek())?;
             self.tx.consume(sent);
         }
-        Ok(self.inner.poll_drain()? && self.tx.len() == 0)
+        Ok(self.inner.poll_drain()? && self.tx.is_empty())
     }
 
     fn discard_tx(&mut self) -> usize {

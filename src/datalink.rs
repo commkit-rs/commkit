@@ -10,7 +10,6 @@ pub trait DataLink {
         None
     }
 
-
     /// Enqueue a packet. Rejection must not accept any prefix; completion is driver-specific.
     fn send(&mut self, packet: &Self::Packet) -> Result<(), Self::Error>;
 

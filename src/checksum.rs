@@ -16,5 +16,7 @@ pub fn crc32_update(previous: u32, bytes: &[u8]) -> u32 {
 }
 
 pub fn sum32(bytes: &[u8]) -> u32 {
-    bytes.iter().fold(0u32, |sum, &b| sum.wrapping_add(u32::from(b)))
+    bytes
+        .iter()
+        .fold(0u32, |sum, &b| sum.wrapping_add(u32::from(b)))
 }

@@ -21,6 +21,19 @@ impl<'a, T: Transport> TransportChannel<'a, T> {
         self.transport.received().map(<[u8]>::len)
     }
 
+    /// Acknowledge oversized messages so a fixed-capacity consumer can keep polling.
+    /// Use MessageChannel::poll_receive when retrying with a larger buffer is possible.
+    pub fn poll_receive_or_discard(
+        &mut self,
+        buffer: &mut [u8],
+    ) -> Result<Option<Received<()>>, TransportChannelError<T::Error>> {
+        let result = self.poll_receive(buffer);
+        if matches!(result, Err(TransportChannelError::MessageTooLong)) {
+            self.discard_received();
+        }
+        result
+    }
+
     pub fn discard_received(&mut self) {
         if self.transport.received().is_some() {
             self.transport.release_received();
